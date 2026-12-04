@@ -112,15 +112,3 @@ resource "aws_lambda_permission" "function_url" {
   function_url_auth_type = "AWS_IAM"
 }
 
-resource "aws_lambda_permission" "function_url_invoke" {
-  statement_id  = "AllowInvokeOnlyViaFunctionUrl"
-  action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.agent.function_name
-  principal     = "*"
-
-  condition {
-    test     = "Bool"
-    variable = "lambda:InvokedViaFunctionUrl"
-    values   = ["true"]
-  }
-}
