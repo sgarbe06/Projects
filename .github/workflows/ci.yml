@@ -1,0 +1,49 @@
+name: Portfolio CI
+
+on:
+  push:
+    paths:
+      - "SignalPath/**"
+      - "ClearLake/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "SignalPath/**"
+      - "ClearLake/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+        working-directory: SignalPath
+      - run: python -m unittest discover -s tests -v
+        working-directory: SignalPath
+      - run: python -m unittest discover -s tests -v
+        working-directory: ClearLake
+
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        directory:
+          - SignalPath/terraform
+          - ClearLake/terraform
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.6.6"
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
