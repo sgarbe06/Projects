@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.terraform/
+terraform/.build/
+terraform/lambda.zip
+terraform/terraform.tfstate*
