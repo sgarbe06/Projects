@@ -201,10 +201,10 @@ resource "aws_lambda_function" "validator" {
 
   environment {
     variables = {
-      INPUT_BUCKET      = aws_s3_bucket.input.id
-      OUTPUT_BUCKET     = aws_s3_bucket.output.id
-      MAX_INPUT_BYTES   = tostring(var.max_input_bytes)
-      LOG_LEVEL         = "INFO"
+      INPUT_BUCKET    = aws_s3_bucket.input.id
+      OUTPUT_BUCKET   = aws_s3_bucket.output.id
+      MAX_INPUT_BYTES = tostring(var.max_input_bytes)
+      LOG_LEVEL       = "INFO"
     }
   }
 
